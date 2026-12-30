@@ -4,7 +4,7 @@ Aplicativo Android nativo para explorar Pessoas, Filmes e Planetas de Star Wars.
 
 ## Autoria e finalidade
 
-Este aplicativo foi desenvolvido pela Henrik Software (https://henrik.software), sob supervisão do desenvolvedor Ivam Marques (ivam.marques@henrik.software), como demonstração de portfólio sem finalidade comercial. O objetivo é demonstrar a qualidade de um frontend Android integrado a um backend de terceiros, consumido pela SWAPI (https://swapi.dev).
+Este aplicativo foi desenvolvido pela Henrik Software (https://henrik.software), sob supervisão do desenvolvedor Ivam H. Z. Marques (ivam.marques@henrik.software), como demonstração de portfólio sem finalidade comercial. O objetivo é demonstrar a qualidade de um frontend Android integrado a um backend de terceiros, consumido pela SWAPI (https://swapi.dev).
 
 Os dados são fornecidos pela SWAPI, que responde pelo serviço e pelo conteúdo que disponibiliza. O aplicativo não reivindica a propriedade dos conteúdos de Star Wars; os direitos pertencem aos respectivos titulares.
 
