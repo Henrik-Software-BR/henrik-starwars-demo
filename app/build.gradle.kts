@@ -1,3 +1,4 @@
+import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,24 +10,22 @@ plugins {
 }
 
 android {
-    namespace = "software.henrik.template"
+    namespace = "software.henrik.starwarsdemo"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "software.henrik.template"
+        applicationId = "software.henrik.starwarsdemo"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("boolean", "REMOTE_ENABLED", "false")
-        buildConfigField("String", "API_BASE_URL", "\"https://api.henrik.example/\"")
+        buildConfigField("boolean", "REMOTE_ENABLED", "true")
+        buildConfigField("String", "API_PRIMARY_BASE_URL", "\"https://swapi.dev/api/\"")
+        buildConfigField("String", "API_FALLBACK_BASE_URL", "\"https://swapi.info/api/\"")
     }
 
     buildTypes {
-        debug {
-            buildConfigField("boolean", "REMOTE_ENABLED", "false")
-        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -74,6 +73,7 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
+    implementation(libs.navigation.compose)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
@@ -95,13 +95,17 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.timber)
 
+    ksp(libs.kotlin.metadata.jvm)
+
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
 
-    testImplementation(libs.junit)
+    testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockk)
+    testImplementation(libs.mockwebserver)
     testImplementation(libs.turbine)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.robolectric)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.espresso.core)
@@ -109,4 +113,8 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test.junit4)
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.hilt.compiler)
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }
